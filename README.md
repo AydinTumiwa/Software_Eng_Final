@@ -96,7 +96,7 @@ Most new client requirements touch one of these places:
 | Password rules | `PASSWORD_RULES` in `shared/config.ts` |
 | Self-service password reset (on/off, link lifetime) | `PASSWORD_RESET` in `shared/config.ts` |
 | AI password-help assistant (on/off, model, wording) | `ANTHROPIC_API_KEY`, `AI_MODEL`, `AI_PASSWORD_HELP` in `.env`; instructions in `server/services/passwordHelp.ts` |
-| Monthly report contents | `server/services/reports.ts` (numbers) and `src/app/pages/ReportsPage.tsx` (layout, print, CSV) |
+| Monthly report contents | `server/services/reports.ts` (numbers), `src/app/pages/ReportsPage.tsx` (page, CSV) and `src/app/utils/reportPdf.ts` (PDF layout) |
 | Who can see reports | `PERMISSIONS.viewReports` in `shared/config.ts` |
 | Who can end a booking early | `BOOKING_ACTIONS.endEarly` in `shared/config.ts` |
 | Demo buttons on the sign-in page (which accounts, or none) | `DEMO_ACCOUNTS` and `DEMO_MODE` in `.env` |

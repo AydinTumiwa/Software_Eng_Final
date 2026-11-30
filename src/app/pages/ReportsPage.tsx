@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { Download, Printer, Star, TrendingUp } from 'lucide-react';
+import { Download, FileDown, Star, TrendingUp } from 'lucide-react';
+import { toast } from 'sonner';
 import { APP_NAME, BOOKING_TYPE_LABELS, VM_CATEGORY_LABELS } from '@shared/config';
 import { formatDate, parseISODate, todayISO } from '@shared/dates';
 import type { MonthlyReport } from '@shared/types';
@@ -11,6 +12,7 @@ import { LoadState, PageHeader } from '../components/PageHeader';
 import { useUser } from '../auth/AuthContext';
 import { useApi } from '../hooks/useApi';
 import { api } from '../api/client';
+import { downloadReportPdf } from '../utils/reportPdf';
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const monthName = (m: string) => parseISODate(`${m}-01`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
@@ -65,11 +67,25 @@ function downloadCsv(r: MonthlyReport) {
   URL.revokeObjectURL(url);
 }
 
-// Monthly statistics for staff, with printing and CSV export.
+// Monthly statistics for staff, with PDF and CSV export. The PDF can be
+// saved, shared or printed.
 export function ReportsPage() {
   const user = useUser();
   const [month, setMonth] = useState(todayISO().slice(0, 7));
   const { data: r, loading, error } = useApi(() => api.reports.monthly(month), [month]);
+  const [exporting, setExporting] = useState(false);
+
+  const exportPdf = async () => {
+    if (!r) return;
+    setExporting(true);
+    try {
+      await downloadReportPdf(r, user.name);
+    } catch (e) {
+      toast.error(`Could not create the PDF: ${(e as Error).message}`);
+    } finally {
+      setExporting(false);
+    }
+  };
 
   const maxVmDays = Math.max(0, ...(r?.byVm.map((v) => v.bookedDays) ?? []));
   const maxCatRequests = Math.max(0, ...(r?.byCategory.map((c) => c.requests) ?? []));
@@ -99,15 +115,15 @@ export function ReportsPage() {
               <Button variant="outline" disabled={!r} onClick={() => r && downloadCsv(r)}>
                 <Download className="mr-2 h-4 w-4" /> Download CSV
               </Button>
-              <Button disabled={!r} onClick={() => window.print()}>
-                <Printer className="mr-2 h-4 w-4" /> Print report
+              <Button disabled={!r || exporting} onClick={exportPdf}>
+                <FileDown className="mr-2 h-4 w-4" /> {exporting ? 'Creating PDF...' : 'Export PDF'}
               </Button>
             </>
           }
         />
       </div>
 
-      {/* Only on paper */}
+      {/* Only when someone prints the page from the browser's own menu */}
       {r && (
         <div className="hidden print:block border-b pb-3">
           <h1 className="text-2xl font-bold">
