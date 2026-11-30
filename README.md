@@ -90,7 +90,7 @@ Most new client requirements touch one of these places:
 | Add a VM category or program | `VM_CATEGORIES` / `PROGRAMS` + labels in `shared/config.ts` |
 | Software list, CPU/memory/storage options, OS list | `SOFTWARE_CATALOG`, `SPEC_OPTIONS`, `OS_OPTIONS` in `shared/config.ts` |
 | Booking statuses and the buttons that change them | `BOOKING_STATUSES`, `BOOKING_ACTIONS` in `shared/config.ts`; side effects (emails) in `server/services/bookings.ts` |
-| Automatic date-based changes (start, end, reminders) | `server/services/scheduler.ts` |
+| Automatic date-based changes (start, end, reminders, cancelling requests never set up) | `server/services/scheduler.ts` |
 | Email and notification wording | `server/services/messages.ts` |
 | Who receives lab emails | `LAB_ASSISTANT_EMAILS` in `.env` (default: every lab assistant account) |
 | Password rules | `PASSWORD_RULES` in `shared/config.ts` |

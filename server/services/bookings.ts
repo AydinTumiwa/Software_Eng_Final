@@ -5,8 +5,8 @@
 import {
   BOOKING_ACTIONS,
   BOOKING_RULES,
+  PROGRAMS,
   SOFTWARE_CATALOG,
-  VM_CATEGORIES,
   can,
   type BookingAction,
   type VmCategory,
@@ -89,7 +89,9 @@ export function createBooking(actor: User, body: Record<string, unknown>): Booki
       type,
       userId: course.lecturerId,
       courseId: course.id,
-      category: body.category ? oneOf(body.category, VM_CATEGORIES, 'Category') : course.program,
+      // A program's VMs only: backup VMs are for backup reservations, which
+      // have their own length limit and queue.
+      category: body.category ? oneOf(body.category, PROGRAMS, 'Category') : course.program,
       startDate,
       endDate,
       startTime: body.startTime ? time(body.startTime, 'Start time') : course.startTime,

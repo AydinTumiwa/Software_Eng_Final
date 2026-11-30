@@ -51,6 +51,8 @@ files to look at. Numbers such as 21 days and 2 days are settings in
 *ready → active* and *active → purging* happen automatically (scheduler, every
 15 minutes and at start-up), as do backup reminders and queue assignment.
 *active → purging* also happens straight away when someone clicks **End booking early**.
+A request still *pending* or *configuring* after its end date is cancelled
+automatically, and the person and the lab assistants are emailed.
 
 ## Assumptions to confirm with the client
 

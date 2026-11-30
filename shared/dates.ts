@@ -33,8 +33,11 @@ export function daysInclusive(start: string, end: string): number {
   return diffDays(start, end) + 1;
 }
 
+// A real calendar date in YYYY-MM-DD form. Impossible dates such as
+// 2027-03-32 are refused: JavaScript would roll them over to another day,
+// and SQLite's date() would return NULL for them.
 export function isISODate(value: unknown): value is string {
-  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !isNaN(parseISODate(value).getTime());
+  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && toISODate(parseISODate(value)) === value;
 }
 
 export function formatDate(iso: string): string {

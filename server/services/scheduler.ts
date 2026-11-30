@@ -1,4 +1,5 @@
 // Runs on a timer (and once at start-up) to make the date-driven changes:
+//   pending/configuring → cancelled  after the end date, if never set up
 //   ready  → active   when the start date arrives
 //   active → purging  after the end date; lab assistants are told to purge
 //   backup reminders  a few days before a backup reservation ends
@@ -12,8 +13,24 @@ import { messages } from './messages';
 import { notifyLabAssistants, notifyUser } from './notify';
 import { processQueue } from './bookings';
 
+const EXPIRED_NOTE = 'Cancelled automatically: the dates passed before the system was set up.';
+
 export function runScheduledTasks() {
   const today = todayISO();
+
+  // Requests nobody set up before they ended would otherwise wait in Lab
+  // tasks forever. A request that has started but not ended stays open: the
+  // lab assistant can still set it up for the remaining days.
+  for (const b of bookingsRepo.list({ statuses: ['pending', 'configuring'] })) {
+    if (b.endDate >= today) continue;
+    transaction(() => {
+      bookingsRepo.update(b.id, { status: 'cancelled', status_note: EXPIRED_NOTE });
+      bookingsRepo.addEvent(b.id, null, b.status, 'cancelled', EXPIRED_NOTE);
+    });
+    const updated = bookingsRepo.findById(b.id)!;
+    notifyUser(updated.userId, messages.userExpiredInApp(updated), messages.userExpired(updated));
+    notifyLabAssistants(messages.labCancelled(updated), messages.labCancelledInApp(updated));
+  }
 
   for (const b of bookingsRepo.list({ statuses: ['ready'] })) {
     if (b.startDate > today || b.endDate < today) continue;

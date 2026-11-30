@@ -116,6 +116,21 @@ export const messages = {
     link: '/app/bookings',
   }),
 
+  // A request whose dates passed before the lab assistant set it up.
+  userExpired: (b: Booking): EmailMessage => ({
+    subject: `Booking #${b.id} was cancelled`,
+    body:
+      `Hi ${b.userName},\n\nYour ${BOOKING_TYPE_LABELS[b.type].toLowerCase()} for ${dates(b)} was cancelled automatically, ` +
+      `because its dates passed before the lab assistant set up the virtual machine.\n` +
+      `If you still need one, please make a new booking.\n\n${link('/app/book')}${signOff}`,
+  }),
+  userExpiredInApp: (b: Booking): InAppMessage => ({
+    type: 'cancelled',
+    title: 'Booking cancelled',
+    message: `Booking #${b.id} was cancelled: its dates passed before the system was set up.`,
+    link: '/app/bookings',
+  }),
+
   userSubmittedInApp: (b: Booking): InAppMessage => ({
     type: 'submitted',
     title: 'Booking request sent',

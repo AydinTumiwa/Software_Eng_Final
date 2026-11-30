@@ -160,7 +160,8 @@ export const BLOCKING_STATUSES: BookingStatus[] = ['pending', 'configuring', 're
 
 // Status changes people can make by hand. The server checks these, and the
 // website uses them to decide which buttons to show. Automatic changes
-// (ready → active → purging, queued → pending) are made by the scheduler.
+// (ready → active → purging, queued → pending, and pending/configuring →
+// cancelled once the end date has passed) are made by the scheduler.
 export const BOOKING_ACTIONS = {
   startConfiguring: {
     label: 'Start configuring',
