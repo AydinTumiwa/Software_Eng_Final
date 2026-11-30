@@ -123,21 +123,28 @@ export function LoginPage() {
                     in.
                   </p>
                   <div className="grid grid-cols-2 gap-2">
-                    {meta.demoAccounts.map((a) => (
-                      <Button
-                        key={a.email}
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        className="text-xs justify-start"
-                        onClick={() => {
-                          setEmail(a.email);
-                          setPassword(meta.demoPassword ?? '');
-                        }}
-                      >
-                        {ROLE_LABELS[a.role]}
-                      </Button>
-                    ))}
+                    {meta.demoAccounts.map((a) => {
+                      // Two buttons for the same role also show the person's first name.
+                      const shared = meta.demoAccounts.filter((x) => x.role === a.role).length > 1;
+                      const firstName = a.name.replace(/^(Dr|Prof)\.?\s+/i, '').split(' ')[0];
+                      return (
+                        <Button
+                          key={a.email}
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          className="text-xs justify-start"
+                          title={`${a.name} (${a.email})`}
+                          onClick={() => {
+                            setEmail(a.email);
+                            setPassword(meta.demoPassword ?? '');
+                          }}
+                        >
+                          {ROLE_LABELS[a.role]}
+                          {shared && ` · ${firstName}`}
+                        </Button>
+                      );
+                    })}
                   </div>
                 </div>
               )}

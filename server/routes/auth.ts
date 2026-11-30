@@ -25,17 +25,21 @@ const loginLimiter = rateLimit({
   message: { error: 'Too many sign-in attempts. Please wait 15 minutes and try again.' },
 });
 
-authRouter.get('/meta', (_req, res) => {
+// The accounts shown as demo buttons on the sign-in page: the ones listed in
+// DEMO_ACCOUNTS, or else the first active account of each role.
+function demoAccounts(): AppMeta['demoAccounts'] {
   const users = usersRepo.list().filter((u) => u.isActive);
+  const picked = env.demoAccounts.length
+    ? env.demoAccounts.flatMap((email) => users.filter((u) => u.email === email))
+    : ROLES.flatMap((role) => users.filter((u) => u.role === role).slice(0, 1));
+  return picked.map((u) => ({ email: u.email, name: u.name, role: u.role }));
+}
+
+authRouter.get('/meta', (_req, res) => {
   const meta: AppMeta = {
     demoMode: env.demoMode,
     demoPassword: env.demoMode ? env.seedPassword : null,
-    demoAccounts: env.demoMode
-      ? ROLES.flatMap((role) => {
-          const u = users.find((x) => x.role === role);
-          return u ? [{ email: u.email, name: u.name, role }] : [];
-        })
-      : [],
+    demoAccounts: env.demoMode ? demoAccounts() : [],
     emailDelivery,
     selfServiceReset: PASSWORD_RESET.selfService,
     aiHelp: env.aiHelp.enabled,

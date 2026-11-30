@@ -61,5 +61,16 @@ export const env = {
 
   // Demo mode shows the seeded test accounts on the sign-in page.
   demoMode: bool(process.env.DEMO_MODE, !isProduction),
+  // Which accounts get a demo button, in this order (comma-separated emails;
+  // an email listed twice gets one button). When empty, there is one button
+  // per role: the first active account of that role by name.
+  demoAccounts: [
+    ...new Set(
+      (process.env.DEMO_ACCOUNTS ?? '')
+        .split(',')
+        .map((e) => e.trim().toLowerCase())
+        .filter(Boolean),
+    ),
+  ],
   seedPassword: process.env.SEED_PASSWORD ?? 'Password123',
 };
