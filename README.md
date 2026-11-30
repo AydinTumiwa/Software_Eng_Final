@@ -50,7 +50,9 @@ SMTP turned on.
 
 Copy `.env.example` to `.env` to change settings: port, database file, email
 (SMTP), HTTPS certificate, session length, demo mode. Without SMTP settings,
-emails are only saved to the **Email log** page.
+emails are only saved to the **Email log** page. Temporary passwords and reset
+links are hidden in the log: the administrator sees a new temporary password on
+screen once, and in demo mode the Forgot password page shows the reset link.
 
 ## Project layout
 

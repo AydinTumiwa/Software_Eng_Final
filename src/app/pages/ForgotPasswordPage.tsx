@@ -72,7 +72,7 @@ export function ForgotPasswordPage() {
                   </p>
                   {result.demoLink && (
                     <p className="rounded-md bg-background p-2 text-xs">
-                      Demo mode (no mail server): the email is in the Email log.{' '}
+                      Demo mode (no mail server), so the link is shown here instead of being emailed.{' '}
                       <a className="text-primary underline" href={result.demoLink}>
                         Open the reset link
                       </a>

@@ -1,7 +1,8 @@
 // Sends email through SMTP when it is configured, and always records the
 // message in the email_log table so admins and lab assistants can see what
 // was sent. Without SMTP settings the log is the only "delivery", which is
-// handy for demos.
+// handy for demos. Temporary passwords and reset links are hidden in the log,
+// so the people who can read it can't sign in as someone else.
 
 import nodemailer from 'nodemailer';
 import { env } from '../env';
@@ -22,10 +23,16 @@ export const emailDelivery: 'smtp' | 'log' = transporter ? 'smtp' : 'log';
 export interface EmailMessage {
   subject: string;
   body: string;
+  // A temporary password or reset link inside the body. The email itself
+  // keeps it; the email log shows HIDDEN_IN_LOG in its place.
+  secret?: string;
 }
 
+export const HIDDEN_IN_LOG = '[hidden in the email log]';
+
 export function sendEmail(to: string, message: EmailMessage) {
-  const id = emailLogRepo.create(to, message.subject, message.body, 'logged');
+  const logBody = message.secret ? message.body.replaceAll(message.secret, HIDDEN_IN_LOG) : message.body;
+  const id = emailLogRepo.create(to, message.subject, logBody, 'logged');
   if (!transporter) return;
 
   // Sent in the background so a slow mail server never holds up a request.

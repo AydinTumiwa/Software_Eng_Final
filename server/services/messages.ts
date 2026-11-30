@@ -208,6 +208,7 @@ export const messages = {
       `Hi ${name},\n\nAn administrator created a ${ROLE_LABELS[role]} account for you.\n\n` +
       `Sign in: ${link('/login')}\nEmail: ${emailAddress}\nTemporary password: ${tempPassword}\n\n` +
       `You will be asked to choose a new password the first time you sign in.${signOff}`,
+    secret: tempPassword,
   }),
 
   passwordResetLink: (name: string, url: string, validMinutes: number): EmailMessage => ({
@@ -216,6 +217,7 @@ export const messages = {
       `Hi ${name},\n\nSomeone (hopefully you) asked to reset your password. Open this link to choose a new one:\n\n${url}\n\n` +
       `The link works once and expires in ${validMinutes} minutes. If you didn't ask for this, ignore this email; ` +
       `your password stays the same.${signOff}`,
+    secret: url,
   }),
 
   passwordReset: (name: string, tempPassword: string): EmailMessage => ({
@@ -223,5 +225,6 @@ export const messages = {
     body:
       `Hi ${name},\n\nAn administrator reset your password.\n\nTemporary password: ${tempPassword}\n\n` +
       `You will be asked to choose a new password when you next sign in: ${link('/login')}${signOff}`,
+    secret: tempPassword,
   }),
 };

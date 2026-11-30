@@ -30,9 +30,10 @@ export function EmailLogPage() {
       <PageHeader
         title="Email log"
         description={
-          meta.data?.emailDelivery === 'smtp'
+          (meta.data?.emailDelivery === 'smtp'
             ? 'Emails are delivered through the configured mail server.'
-            : 'No mail server is configured, so emails are recorded here instead of being delivered. Set SMTP_HOST in .env to send them.'
+            : 'No mail server is configured, so emails are recorded here instead of being delivered. Set SMTP_HOST in .env to send them.') +
+          ' Temporary passwords and reset links are hidden here.'
         }
       />
       <Input className="max-w-md" placeholder="Search recipient or subject" value={search} onChange={(e) => setSearch(e.target.value)} />

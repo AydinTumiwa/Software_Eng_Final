@@ -12,4 +12,17 @@
 
 import type { DatabaseSync } from 'node:sqlite';
 
-export const migrations: ((db: DatabaseSync) => void)[] = [];
+export const migrations: ((db: DatabaseSync) => void)[] = [
+  // 1. Hide temporary passwords and reset links already saved in the email log
+  //    (new emails are hidden when they are logged; see services/email.ts).
+  (db) => {
+    const rows = db.prepare('SELECT id, body FROM email_log').all() as { id: number; body: string }[];
+    const update = db.prepare('UPDATE email_log SET body = ? WHERE id = ?');
+    for (const { id, body } of rows) {
+      const hidden = body
+        .replace(/(Temporary password: )(?!\[hidden)\S+/g, '$1[hidden in the email log]')
+        .replace(/\S*\/reset-password\?token=\S+/g, '[hidden in the email log]');
+      if (hidden !== body) update.run(hidden, id);
+    }
+  },
+];
