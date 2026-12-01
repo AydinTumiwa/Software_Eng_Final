@@ -2,6 +2,11 @@ import { useNavigate, useLocation } from 'react-router';
 import { useAuth } from '../auth/AuthContext';
 import { NAV_SECTIONS, isVisible } from '../navigation';
 
+// DESIGN: the bar at the bottom of the screen on phones only (md:hidden).
+// It shows up to 4 icons with labels, spread evenly across the width. The
+// page you are on is blue (text-primary), the others grey. Which pages appear
+// is set by `mobile: true` in navigation.tsx; .slice(0, 4) limits it to 4.
+// h-16 = 64px tall; fixed bottom-0 keeps it at the bottom while scrolling.
 export function MobileNav() {
   const navigate = useNavigate();
   const location = useLocation();

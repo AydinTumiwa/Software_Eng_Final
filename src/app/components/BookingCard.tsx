@@ -10,6 +10,16 @@ import { BookingActions } from './BookingActions';
 import { BookingDetailSheet } from './BookingDetailSheet';
 import { dateRange, specs } from '../utils/format';
 
+// DESIGN: the card for one booking, used on Dashboard, My bookings and Lab
+// tasks. From top to bottom:
+//   - booking type and number in small grey text, the course or purpose in
+//     bold, and the coloured status pill on the right (StatusBadge.tsx);
+//   - the details in two columns from 640px (sm:grid-cols-2), each with a
+//     grey icon: VM, dates, class time, specs, and queue number;
+//   - an orange note while the VM is being purged, or a grey box with the
+//     reason if it was rejected or cancelled;
+//   - "View details & history" link and the action buttons.
+// The card gets a shadow when the mouse is over it (hover:shadow-md).
 export function BookingCard({
   booking,
   onChanged,

@@ -249,6 +249,10 @@ export function NewBookingPage() {
       )}
 
       {/* Steps */}
+      {/* DESIGN: the progress bar of 4 steps (names in STEPS near the top of
+          this file). Each step is a 6px-thick rounded bar (h-1.5 rounded-full):
+          blue for steps done and the current one (bg-primary), grey for the
+          rest (bg-muted). The current step's name is darker (font-medium). */}
       <ol className="grid grid-cols-4 gap-2">
         {STEPS.map((label, i) => (
           <li key={label} className="flex flex-col gap-2">
@@ -266,6 +270,10 @@ export function NewBookingPage() {
             <CardTitle>What do you need?</CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
+            {/* DESIGN: two big choice cards (Teaching / Backup), side by side
+                from 640px. The chosen one gets a blue border and a pale blue
+                background (border-primary bg-primary/5). Only shown to people
+                who can make both kinds of booking. */}
             {allowedTypes.length > 1 && (
               <div className="grid gap-3 sm:grid-cols-2">
                 {allowedTypes.map((t) => {
@@ -407,6 +415,12 @@ export function NewBookingPage() {
                 Use the course dates ({formatDate(course.startDate)} – {formatDate(course.endDate)})
               </Button>
             )}
+            {/* DESIGN: the range calendar (client requirement: click the start
+                day, then the end day). It shows two months (numberOfMonths={2})
+                with a border around it; days that can't be picked are faded.
+                Its colours are set in components/ui/calendar.tsx. From 1280px the
+                VM list sits to the right of it (xl:flex-row); below that it
+                goes underneath. */}
             <div className="flex flex-col gap-6 xl:flex-row">
               <Calendar
                 mode="range"
@@ -517,6 +531,9 @@ export function NewBookingPage() {
         </Card>
       )}
 
+      {/* DESIGN: Back/Cancel on the left (white outline button) and
+          Next/Submit on the right (blue), pushed apart by justify-between.
+          Next stays faded until the step is filled in. */}
       <div className="flex justify-between">
         <Button
           variant="outline"
@@ -545,6 +562,9 @@ export function NewBookingPage() {
   );
 }
 
+// DESIGN: one row in the VM list on step 3. The chosen VM gets a blue
+// border, pale blue background and a blue tick; VMs that are too small or
+// already booked are faded and can't be clicked (disabled:opacity-50).
 function VmOption({ selected, disabled, onSelect, title, detail }: { selected: boolean; disabled?: boolean; onSelect: () => void; title: string; detail: string }) {
   return (
     <button

@@ -2,6 +2,15 @@ import { Badge } from './ui/badge';
 import { BOOKING_STATUS_DESCRIPTIONS, BOOKING_STATUS_LABELS, type BookingStatus, type VmStatus } from '@shared/config';
 
 // Colours per status. Labels come from shared/config.ts.
+//
+// DESIGN: the small coloured status pills ("Awaiting lab assistant",
+// "System ready", "In use"…). Each
+// one is a pale tint of a colour (bg-amber-500/10 = amber at 10% strength),
+// darker text in the same colour (text-amber-700), a faint border, and
+// lighter text in dark mode (dark:text-amber-300). To recolour a status,
+// change the colour word on its line, e.g. amber → yellow. These use fixed
+// Tailwind colours, so changing --primary in theme.css does not change them.
+// Hovering a pill shows what the status means (title=…).
 const BOOKING_COLORS: Record<BookingStatus, string> = {
   queued: 'bg-violet-500/10 text-violet-700 border-violet-500/20 dark:text-violet-300',
   pending: 'bg-amber-500/10 text-amber-700 border-amber-500/20 dark:text-amber-300',
@@ -22,6 +31,7 @@ export function StatusBadge({ status, className = '' }: { status: BookingStatus;
   );
 }
 
+// DESIGN: the same kind of pill for a VM on the Lab resources page.
 const VM_COLORS: Record<VmStatus, string> = {
   available: 'bg-emerald-500/10 text-emerald-700 border-emerald-500/20 dark:text-emerald-300',
   maintenance: 'bg-amber-500/10 text-amber-700 border-amber-500/20 dark:text-amber-300',

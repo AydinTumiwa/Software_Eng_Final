@@ -6,6 +6,10 @@ interface ThemeToggleProps {
   variant?: 'ghost' | 'outline';
 }
 
+// DESIGN: the moon/sun button (top bar, and top-right of the sign-in page).
+// It adds or removes the class "dark" on the page, which swaps in the dark
+// mode colours from the .dark section of src/styles/theme.css. It shows a
+// moon in light mode and a sun in dark mode.
 export function ThemeToggle({ variant = 'ghost' }: ThemeToggleProps) {
   const { resolvedTheme, setTheme } = useTheme();
   const isDark = resolvedTheme === 'dark';

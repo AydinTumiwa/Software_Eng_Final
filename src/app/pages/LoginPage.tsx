@@ -44,21 +44,36 @@ export function LoginPage() {
     }
   };
 
+  // DESIGN: the sign-in page. This layout (two columns, logo and campus photo
+  // on the left, form on the right) is kept from our HCI prototype.
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
+      {/* DESIGN: dark mode button pinned to the top-right corner (fixed right-4 top-4). */}
       <div className="fixed right-4 top-4">
         <ThemeToggle variant="outline" />
       </div>
+      {/* DESIGN: two equal columns from 768px up (md:grid-cols-2), at most
+          1152px wide in total (max-w-6xl), 32px apart (gap-8). On phones there
+          is one column and the left side is hidden, so only the form shows. */}
       <div className="w-full max-w-6xl grid md:grid-cols-2 gap-8 items-center">
         {/* Left side - Illustration */}
         <div className="hidden md:flex flex-col items-center justify-center p-8">
           <div className="mb-8 text-center">
+            {/* DESIGN: the logo: a 40px flask icon in an 80px pale blue circle
+                (w-20 h-20 rounded-full bg-primary/10). Change FlaskConical (and
+                the import at the top) for another icon from lucide.dev, or put
+                an <img> here instead. The top bar has its own copy in AppLayout.tsx. */}
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 mb-4">
               <FlaskConical className="h-10 w-10 text-primary" />
             </div>
+            {/* DESIGN: the site name (APP_NAME in shared/config.ts): 36px, bold, blue. */}
             <h1 className="text-4xl font-bold text-primary mb-2">{APP_NAME}</h1>
             <p className="text-xl text-muted-foreground">{ORGANIZATION} AI Lab virtual machine booking</p>
           </div>
+          {/* DESIGN: the campus photo, hosted on Cloudinary. To use another
+              photo, change src to a new link, or put the file in public/image/
+              and use src="/image/photo.jpg". rounded-2xl = rounded corners,
+              shadow-2xl = large soft shadow, max-w-md = at most 448px wide. */}
           <img
             src="https://res.cloudinary.com/dcmdkdwlw/image/upload/q_auto/f_auto/v1777399374/login_building_dnkzmg.jpg"
             alt="University campus"
@@ -67,6 +82,10 @@ export function LoginPage() {
         </div>
 
         {/* Right side - Login Form */}
+        {/* DESIGN: the sign-in form in a white card, at most 448px wide
+            (max-w-md). The email and password boxes and the Sign in button are
+            44px tall (h-11), taller than the usual 36px, so they are easy to
+            tap on a phone. */}
         <div className="flex items-center justify-center">
           <Card className="w-full max-w-md">
             <CardHeader className="space-y-1">
@@ -116,6 +135,8 @@ export function LoginPage() {
                 </Button>
               </form>
 
+              {/* DESIGN: grey box of test account buttons, 2 per row
+                  (grid-cols-2). Only shown when the server runs in demo mode. */}
               {meta?.demoMode && meta.demoAccounts.length > 0 && (
                 <div className="space-y-2 rounded-lg border bg-muted/40 p-3">
                   <p className="text-xs text-muted-foreground">
