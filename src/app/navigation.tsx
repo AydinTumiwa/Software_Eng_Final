@@ -28,6 +28,13 @@ export interface NavItem {
   mobile?: boolean;
 }
 
+// DESIGN: the menu's contents. Changing this list changes the left menu, the
+// phone menu and the phone bottom bar.
+//   - Order: the menu shows items in the order written here.
+//   - label: the text in the menu. icon: from lucide.dev (also add the new
+//     name to the import at the top).
+//   - title: the small grey heading above a group ("Lab management").
+//   - mobile: true puts the item in the phone bottom bar (first 4 only).
 export const NAV_SECTIONS: { title?: string; items: NavItem[] }[] = [
   {
     items: [

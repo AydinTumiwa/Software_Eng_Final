@@ -2,6 +2,11 @@ import * as React from "react";
 
 import { cn } from "./utils";
 
+// DESIGN: every one-line text box. h-9 = 36px tall (the sign-in page makes
+// them 44px with h-11), rounded-md corners, white background, and a grey
+// border (border-input, the --input colour in theme.css). While you type in
+// it the border turns blue with a soft blue glow (focus-visible:ring).
+// A box with an error gets a red border (aria-invalid).
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
   return (
     <input

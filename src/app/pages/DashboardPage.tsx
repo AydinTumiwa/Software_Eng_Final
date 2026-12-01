@@ -13,6 +13,9 @@ import { api } from '../api/client';
 
 const OPEN_STATUSES = ['queued', 'pending', 'configuring', 'ready', 'active'];
 
+// DESIGN: one number tile at the top of the Dashboard. Grey label, big bold
+// number (text-3xl = 30px), and the icon in a pale blue circle on the right
+// (rounded-full bg-primary/10). Clickable tiles get a shadow on hover.
 function Stat({ label, value, icon, onClick }: { label: string; value: React.ReactNode; icon: React.ReactNode; onClick?: () => void }) {
   return (
     <Card className={onClick ? 'cursor-pointer transition-shadow hover:shadow-md' : ''} onClick={onClick}>
@@ -60,6 +63,10 @@ export function DashboardPage() {
       />
 
       <LoadState loading={stats.loading && !s} error={stats.error} />
+      {/* DESIGN: the 4 tiles: one per row on phones, 2 per row from 640px
+          (sm:grid-cols-2), all 4 in a row from 1280px (xl:grid-cols-4), 16px
+          apart (gap-4). Lab assistants and admins see VMs to configure and
+          purge instead of their own bookings. */}
       {s && (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {can('manageLabTasks') ? (
@@ -83,6 +90,10 @@ export function DashboardPage() {
         </div>
       )}
 
+      {/* DESIGN: two bar charts side by side from 1024px (lg:grid-cols-2),
+          only for lab assistants, Academic Registry and admins. Each chart area is 256px tall (h-64). Bar colours are
+          --chart-1 (blue) and --chart-2 (green) from theme.css; radius rounds
+          the end of each bar. Drawn with the Recharts library. */}
       {isStaff && s && s.bookingsByCategory.length > 0 && (
         <div className="grid gap-4 lg:grid-cols-2">
           <Card>
@@ -137,6 +148,7 @@ export function DashboardPage() {
                 `Backup VMs can be reserved for up to ${BOOKING_RULES.backupMaxDays} days, for example for your final year project.`}
             </EmptyState>
           )}
+          {/* DESIGN: up to 4 open bookings, 2 per row from 1280px (xl:grid-cols-2). */}
           <div className="grid gap-4 xl:grid-cols-2">
             {open.slice(0, 4).map((b) => (
               <BookingCard key={b.id} booking={b} onChanged={() => mine.reload()} />

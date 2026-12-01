@@ -8,6 +8,11 @@ import { formatDate, todayISO } from '@shared/dates';
 import type { MonthlyReport } from '@shared/types';
 
 type RGB = [number, number, number];
+// DESIGN: colours used in the exported PDF, written as red, green, blue
+// amounts from 0 to 255. The PDF can't read src/styles/theme.css, so if the
+// website's blue changes, change `primary` here too: 37, 99, 235 is the same
+// blue as #2563EB. primaryLight is the paler blue for earlier months in the
+// 6-month trend; the current month is in `primary`.
 const COLORS = {
   text: [15, 23, 42] as RGB,
   muted: [100, 116, 139] as RGB,

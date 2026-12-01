@@ -1,36 +1,75 @@
+/* ---------------------------------------------------------------------------
+ * DESIGN: the website's colours, corner roundness and text sizes.
+ *
+ * Every page refers to these by name instead of using colour codes. For
+ * example the class `bg-primary` means "fill with --primary" and
+ * `text-muted-foreground` means "grey text". So changing a value here changes
+ * it on every page at once.
+ *
+ * :root below is light mode. The .dark section further down is dark mode,
+ * which the moon/sun button in the top bar switches to.
+ *
+ * Font: no font is set, so the browser uses the computer's own system font
+ * (Segoe UI on Windows, San Francisco on a Mac).
+ *
+ * Search the project for "DESIGN:" to find every comment like this one.
+ * ------------------------------------------------------------------------- */
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  /* Base text size. Text, spacing and buttons are all measured relative to
+     it, so 14px makes the whole site smaller and 18px makes it bigger. */
   --font-size: 16px;
-  --background: #F8FAFC;
-  --foreground: #0F172A;
-  --card: #ffffff;
+  --background: #F8FAFC; /* Light grey page background behind the cards. */
+  --foreground: #0F172A; /* Main text colour (very dark navy, softer than black). */
+  --card: #ffffff; /* White cards, top bar and left menu. */
   --card-foreground: #0F172A;
-  --popover: #ffffff;
+  --popover: #ffffff; /* Drop-down menus, the notifications list, pop-up calendars. */
   --popover-foreground: #0F172A;
+  /* Main brand blue: buttons, links, the logo and app name, the selected
+     menu item, the avatar circle, selected calendar days and the New booking
+     step bar. To change the site's colour, replace #2563EB everywhere in this
+     block (it is also used by --ring, --chart-1, --sidebar-primary and
+     --sidebar-ring). */
   --primary: #2563EB;
+  /* Text on top of the blue (white). If --primary becomes a light colour
+     such as yellow, make this dark so button text stays readable. */
   --primary-foreground: #ffffff;
-  --secondary: #0F172A;
+  --secondary: #0F172A; /* Dark navy pills, e.g. software names on Lab resources. */
   --secondary-foreground: #ffffff;
-  --muted: #F1F5F9;
-  --muted-foreground: #64748B;
+  --muted: #F1F5F9; /* Light grey: menu hover, info boxes, unfinished steps. */
+  --muted-foreground: #64748B; /* Grey text for descriptions and hints. */
+  /* Green: the hover colour of outline and ghost buttons (e.g. "Back", the
+     demo account buttons, calendar days, the bell). Hovering turns them
+     solid green with white text. */
   --accent: #22C55E;
   --accent-foreground: #ffffff;
+  /* Red: error messages, "Sign out", Reject/Delete buttons and the unread
+     count on the bell. */
   --destructive: #EF4444;
   --destructive-foreground: #ffffff;
-  --border: rgba(0, 0, 0, 0.1);
+  --border: rgba(0, 0, 0, 0.1); /* Thin lines around cards, the top bar and the menu. */
+  /* Border of text boxes. Darker than the template's original so the boxes
+     are visible on white. */
   --input: #CBD5E1;
   --input-background: #ffffff;
   --switch-background: #cbced4;
-  --font-weight-medium: 500;
+  --font-weight-medium: 500; /* Headings, labels and buttons (between normal and bold). */
   --font-weight-normal: 400;
-  --ring: #2563EB;
+  --ring: #2563EB; /* Glow around a text box while you type in it, or a button reached with Tab. */
+  /* Chart bars: Dashboard "Bookings by category" uses chart-1 (blue) and
+     "Bookings by status" uses chart-2 (green). */
   --chart-1: #2563EB;
   --chart-2: #22C55E;
   --chart-3: #F59E0B;
   --chart-4: #8B5CF6;
   --chart-5: #EC4899;
+  /* Corner roundness (0.75rem = 12px). Cards use 16px and buttons 10px (see
+     --radius-* below). 0 makes every corner square; 1rem makes them rounder. */
   --radius: 0.75rem;
+  /* --sidebar-*: not used by this site (its left menu uses --card and
+     --primary). Kept from the template. */
   --sidebar: #ffffff;
   --sidebar-foreground: #0F172A;
   --sidebar-primary: #2563EB;
@@ -41,6 +80,11 @@
   --sidebar-ring: #2563EB;
 }
 
+/* DESIGN: dark mode colours, used after clicking the moon button. Same names
+   as above, written as oklch(lightness chroma hue). Note that --primary here is
+   almost white, so in dark mode buttons and the selected menu item are white
+   with dark text instead of blue. To make dark mode blue too, set --primary
+   here to a blue such as #3B82F6 and --primary-foreground to #ffffff. */
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
@@ -78,6 +122,9 @@
   --sidebar-ring: oklch(0.439 0 0);
 }
 
+/* Connects the colours above to Tailwind class names: --color-primary is what
+   makes bg-primary, text-primary and border-primary work. Nothing to change
+   here when restyling; edit the values above instead. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -105,6 +152,8 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  /* DESIGN: corner sizes worked out from --radius. rounded-md (buttons, text
+     boxes) = 10px, rounded-lg (menu items) = 12px, rounded-xl (cards) = 16px. */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -120,10 +169,12 @@
 }
 
 @layer base {
+  /* DESIGN: every border uses the --border colour unless a class says otherwise. */
   * {
     @apply border-border outline-ring/50;
   }
 
+  /* DESIGN: light grey page background and dark text on every page. */
   body {
     @apply bg-background text-foreground;
   }
@@ -179,7 +230,9 @@
     line-height: 1.5;
   }
 }
-/* Printing (Reports page): white page, keep bar colours, no cards split across pages. */
+/* DESIGN: printing (Reports page). A4 paper with 14mm margins, white page,
+   and bar colours are kept instead of being dropped by the browser. The
+   top bar, menu and buttons are hidden by their print:hidden classes. */
 @media print {
   @page {
     size: A4;

@@ -17,6 +17,13 @@ import { downloadReportPdf } from '../utils/reportPdf';
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const monthName = (m: string) => parseISODate(`${m}-01`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 
+// DESIGN: the thin horizontal bars on this page. A 10px-tall grey track
+// (h-2.5 bg-muted) with a coloured part as long as the value. Blue unless a
+// colour is passed: "Demand by category" uses violet (bg-violet-500) and
+// "Last 6 months" uses blue for this month and paler blue (bg-primary/40)
+// for earlier months. The "VMs in use each day" columns further down are
+// green (bg-emerald-500/80). The exported PDF has its own colours in
+// utils/reportPdf.ts.
 function Bar({ value, max, className = 'bg-primary' }: { value: number; max: number; className?: string }) {
   const pct = max > 0 ? Math.max(2, Math.round((value / max) * 100)) : 0;
   return (
@@ -150,6 +157,9 @@ export function ReportsPage() {
             />
           </div>
 
+          {/* DESIGN: the two highlight cards: most booked VM (amber star) and
+              most requested category (blue arrow). break-inside-avoid stops a
+              card being split across two printed pages. */}
           <div className="grid gap-4 md:grid-cols-2 print:grid-cols-2">
             <Card className="break-inside-avoid">
               <CardContent className="flex items-center gap-4 p-5">

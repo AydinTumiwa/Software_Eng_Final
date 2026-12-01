@@ -5,6 +5,12 @@ import { Calendar } from './ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 
 // A button that opens a calendar: click the start date, then the end date.
+//
+// DESIGN: used for a course's first and last class on the Academic schedule
+// page. The button
+// looks like a text box (variant="outline") with a calendar icon; clicking it
+// opens two months side by side (numberOfMonths={2}). The calendar's colours
+// come from ui/calendar.tsx.
 export function DateRangeField({
   start,
   end,

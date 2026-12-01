@@ -6,7 +6,11 @@
 // requirement, start by looking for the matching setting below.
 // ---------------------------------------------------------------------------
 
+// DESIGN: the site's name. Shown next to the logo in the top bar, as the big
+// title on the sign-in page, in emails and on the PDF report. The browser tab
+// title is set separately in index.html.
 export const APP_NAME = 'AI Lab Booking';
+// DESIGN: shown under the title on the sign-in page and on the PDF report.
 export const ORGANIZATION = 'Sampoerna University';
 
 // --- Roles & permissions ---------------------------------------------------

@@ -7,6 +7,19 @@ import { DayPicker } from "react-day-picker";
 import { cn } from "./utils";
 import { buttonVariants } from "./button";
 
+// DESIGN: the look of every calendar (New booking page and the date
+// picker on the Academic schedule page).
+//   - Each day is a 32px square button (size-8); it turns green on hover
+//     (the ghost button style, see button.tsx).
+//   - The start and end days you click are filled blue (day_range_start,
+//     day_range_end: bg-primary).
+//   - The days between them get a pale blue band (cell: bg-primary/10, blue
+//     at 10% strength). It replaced the template's solid green band, which
+//     was too strong.
+//   - Today has a thin blue ring (day_today). The template filled it green.
+//   - Days you can't pick are faded (day_disabled: opacity-50), e.g. on New
+//     booking: days in the past or beyond the longest allowed booking.
+//   - Months sit side by side from 640px up (sm:flex-row), and stack on phones.
 function Calendar({
   className,
   classNames,

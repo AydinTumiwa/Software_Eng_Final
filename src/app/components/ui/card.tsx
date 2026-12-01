@@ -2,6 +2,11 @@ import * as React from "react";
 
 import { cn } from "./utils";
 
+// DESIGN: the white boxes that most content sits in. White background
+// (bg-card), thin grey border, 16px rounded corners (rounded-xl), no shadow.
+// CardHeader and CardContent add 24px of space inside (px-6, pt-6) and
+// gap-6 puts 24px between them. A page can add more classes to one card,
+// e.g. BookingCard adds a shadow on hover.
 function Card({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
