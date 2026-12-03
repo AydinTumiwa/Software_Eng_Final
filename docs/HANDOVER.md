@@ -2,7 +2,7 @@
 
 **AI Lab Booking System** · handed over 2 Dec 2026 at commit `21a074e` · repository `AydinTumiwa/Software_Eng_Final`
 
-**State:** complete and running. All 18 original client requirements and 5 of the 6 feedback requests are built; Microsoft sign-in is planned but not built. Of 88 automated tests (unit, API and browser), 79 pass, none fail, and 9 reproduce known defects on purpose; 12 open defects are logged, 3 of them High.
+**State:** complete and running. All 18 original client requirements and 5 of the 6 feedback requests are built; Microsoft sign-in is planned but not built. Of 88 automated tests (unit, API and browser), 79 pass, none fail, and 9 reproduce known defects on purpose; 11 open defects are logged, 3 of them High.
 
 **What it is:** a website where lecturers and the Academic Registry book AI Lab virtual machines for courses, students book backup VMs (21 days max, with a queue), and lab assistants configure, mark ready and purge each VM. One Node.js process serves the React website and the API, with one SQLite file as the database.
 
@@ -41,6 +41,6 @@ DEF-01 to DEF-06 each have a test marked `todo` in `docs/test-scripts/api.test.t
 - Each AI-assistant message is a paid Claude API call; it is off unless `ANTHROPIC_API_KEY` is set.
 - To be confirmed with the client: lab assistants approve bookings (no Academic Registry approval step), and a teaching booking holds its VM all day, not just in class hours.
 
-**Documents:** [README](../README.md) (setup, settings, layout) · [REQUIREMENTS.md](../REQUIREMENTS.md) (requirement → code) · [USER_GUIDE.md](USER_GUIDE.md) (how to use it) · [TESTING.md](TESTING.md) (tests and results) · [DEFECT_LOG.md](DEFECT_LOG.md) · [microsoft-sign-in.md](microsoft-sign-in.md) (next feature)
+**Documents:** [README](../README.md) (setup, settings, layout) · [REQUIREMENTS.md](../REQUIREMENTS.md) (requirement → code) · [USER_GUIDE.md](USER_GUIDE.md) (how to use it) · [TESTING.md](TESTING.md) (tests and results) · [DEFECT_LOG.md](DEFECT_LOG.md) · [TOOLS.md](TOOLS.md) (every tool and library used) · [microsoft-sign-in.md](microsoft-sign-in.md) (next feature)
 
 **Contacts:** Team 6 — Michael (team leader), Angel, Aydin, Brainard, Hugo, Jennifer.

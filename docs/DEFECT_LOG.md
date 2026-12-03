@@ -1,8 +1,8 @@
 # Defect log
 
-**System:** AI Lab Booking System · **Last updated:** 2 Dec 2026 · **Open:** 12 (3 High, 3 Medium, 6 Low) · **Closed:** 4
+**System:** AI Lab Booking System · **Last updated:** 3 Dec 2026 · **Open:** 11 (3 High, 3 Medium, 5 Low) · **Closed:** 5
 
-Each open defect was reproduced on commit `21a074e` (2 Dec 2026). Defects with a DEF test ID have an automated test (how to run: [TESTING.md](TESTING.md)): DEF-01 to DEF-06 in `docs/test-scripts/api.test.ts`, marked `todo` so they fail until fixed, and DEF-02 and DEF-12 in the browser tests in `docs/test-scripts/ui.spec.ts`, marked `test.fail()`. When you fix one, remove its `{ todo: ... }` option or `test.fail()` line and record the fix here. DEF-07 to DEF-11 were found by `npm audit`, the build, and review, and have no automated test.
+Each open defect was reproduced on commit `21a074e` (2 Dec 2026). Defects with a DEF test ID have an automated test (how to run: [TESTING.md](TESTING.md)): DEF-01 to DEF-06 in `docs/test-scripts/api.test.ts`, marked `todo` so they fail until fixed, and DEF-02 and DEF-12 in the browser tests in `docs/test-scripts/ui.spec.ts`, marked `test.fail()`. When you fix one, remove its `{ todo: ... }` option or `test.fail()` line and record the fix here. DEF-07 to DEF-11 (DEF-10 now closed) were found by `npm audit`, the build, and review, and have no automated test.
 
 **Severity:** High = wrong result, data or security impact for many users · Medium = wrong result in a realistic case, or a security weakness with limited impact · Low = rare case, cosmetic, or maintenance.
 
@@ -19,13 +19,13 @@ Each open defect was reproduced on commit `21a074e` (2 Dec 2026). Defects with a
 | DEF-01 | Teaching booking accepts an end time before the start time | Low | Booking rules | Open | DEF-01 |
 | DEF-05 | Impossible backup requests wait in the queue forever | Low | Backup queue | Open | DEF-05 |
 | DEF-08 | Main JavaScript bundle is 993 kB | Low | Performance | Open | `npm run build` |
-| DEF-09 | Eight unused dependencies | Low | Maintenance | Open | — |
-| DEF-10 | Outdated project documents | Low | Documentation | Open | — |
+| DEF-09 | Unused dependencies | Low | Maintenance | Open | — |
 | DEF-12 | Dashboard and My bookings scroll sideways on a phone | Low | Website layout | Open | DEF-12 (browser) |
 | DEF-C1 | Impossible dates broke the clash check | High | Booking rules | Closed | TC-25 |
 | DEF-C2 | Teaching bookings could hold a backup VM for 140 days | High | Booking rules | Closed | TC-50 |
 | DEF-C3 | Requests never set up stayed in Lab tasks forever | Medium | Scheduler | Closed | UT-07 |
 | DEF-C4 | Temporary passwords and reset links visible in the email log | High | Security | Closed | TC-12, TC-17 |
+| DEF-10 | Outdated project documents | Low | Documentation | Closed | — |
 
 ## Open defects
 
@@ -102,17 +102,11 @@ Each open defect was reproduced on commit `21a074e` (2 Dec 2026). Defects with a
 - **Impact:** Slower first load on phones and slow campus Wi-Fi.
 - **Suggested fix:** Load pages with `React.lazy()` in `src/app/routes.tsx` so each page is its own chunk.
 
-### DEF-09 — Eight unused dependencies
+### DEF-09 — Unused dependencies
 
 - **Severity:** Low · **Found:** 30 Nov 2026, code review
-- **Actual:** `@mui/material`, `@mui/icons-material`, `react-slick`, `react-dnd`, `react-dnd-html5-backend`, `react-responsive-masonry`, `motion` and `react-popper` are listed in `package.json` but never imported (left from the Figma Make template).
+- **Actual:** `@mui/material`, `@mui/icons-material`, `react-slick`, `react-dnd`, `react-dnd-html5-backend`, `react-responsive-masonry`, `motion` and `react-popper` are listed in `package.json` but never imported (left from the starting template). A full check on 3 Dec 2026 found four more that are never imported: `@emotion/react`, `@emotion/styled`, `@popperjs/core` and `react-resizable-panels`. The full list is in [TOOLS.md](TOOLS.md), section 8.
 - **Suggested fix:** `npm uninstall` them, then `npm run typecheck && npm run build` and run the tests ([TESTING.md](TESTING.md)).
-
-### DEF-10 — Outdated project documents
-
-- **Severity:** Low · **Found:** 30 Nov 2026, documentation review
-- **Actual:** `REQUIREMENTS.md` → "Assumptions" still says there is no self-service password reset, which requirement 21 added. `vercel.json` describes a static-only deployment that can no longer run the app. `guidelines/Guidelines.md` is an unfilled template.
-- **Suggested fix:** Delete the outdated assumption line, remove `vercel.json` and `guidelines/`.
 
 ### DEF-12 — Dashboard and My bookings scroll sideways on a phone
 
@@ -131,3 +125,4 @@ Each open defect was reproduced on commit `21a074e` (2 Dec 2026). Defects with a
 | DEF-C2 | A teaching request could ask for the BACKUP category and hold a backup VM for up to 140 days, skipping the 21-day limit and the queue | Code review | `82ef104`, 30 Nov 2026 | TC-50 |
 | DEF-C3 | Requests still pending or being configured after their end date stayed in Lab tasks forever | Code review | `82ef104`, 30 Nov 2026 (scheduler cancels them and emails the user and lab assistants) | UT-07 |
 | DEF-C4 | Lab assistants and admins could read temporary passwords and reset links in the Email log and sign in as someone else | Code review | `6e33da0`, 30 Nov 2026 (hidden in the log; migration hides old entries) | TC-12, TC-17 |
+| DEF-10 | `REQUIREMENTS.md` still said there was no self-service password reset; `vercel.json` described a static-only deployment that can't run the app; `guidelines/Guidelines.md` was an unfilled template | Documentation review | 3 Dec 2026 (line removed; `vercel.json`, `guidelines/` and other unused template files deleted) | Review |

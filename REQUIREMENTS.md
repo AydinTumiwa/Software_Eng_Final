@@ -61,4 +61,3 @@ automatically, and the person and the lab assistants are emailed.
 - A teaching reservation holds its VM for the whole date range (all day), not
   only during class time.
 - Students make backup reservations only; lecturers can make both types.
-- Password resets are done by the administrator (no self-service email reset).
