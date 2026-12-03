@@ -6,7 +6,9 @@ reserve backup VMs (for example for their final year project), with a queue when
 none are free. Lab assistants get emailed requests, configure the VMs, mark them
 ready, and purge them after each booking.
 
-See [REQUIREMENTS.md](REQUIREMENTS.md) for how each client requirement is implemented.
+See [REQUIREMENTS.md](REQUIREMENTS.md) for how each client requirement is
+implemented, and [Documentation and tests](#documentation-and-tests) for the
+user guide, test results and handover notes.
 
 ## Running it
 
@@ -76,6 +78,33 @@ src/app/
   routes.tsx       Page URLs
   pages/           One file per page
   components/      Shared pieces (booking card, status badge, ui/ = shadcn)
+docs/              User guide, testing, defect log, handover, tools list
+  test-scripts/    Unit, API and browser tests
+  test-evidence/   Screenshot from each browser test
+```
+
+## Documentation and tests
+
+| Document | What's in it |
+| -------- | ------------ |
+| [REQUIREMENTS.md](REQUIREMENTS.md) | Each client requirement and feedback request, and the code that meets it |
+| [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | How to use the website, for each role |
+| [docs/TESTING.md](docs/TESTING.md) | How to run the tests, what they cover, and the latest results |
+| [docs/DEFECT_LOG.md](docs/DEFECT_LOG.md) | Known defects, how serious they are, and suggested fixes |
+| [docs/HANDOVER.md](docs/HANDOVER.md) | One-page maintenance handover: state, routine tasks, what to fix first |
+| [docs/TOOLS.md](docs/TOOLS.md) | Every tool, library and service used, and exactly what each one does |
+| [docs/microsoft-sign-in.md](docs/microsoft-sign-in.md) | Plan for university (Microsoft) account sign-in |
+
+To run the tests (details in [docs/TESTING.md](docs/TESTING.md)):
+
+```bash
+# Unit and API tests (about 7 seconds)
+node --import tsx --test --test-reporter=spec docs/test-scripts/rules.test.ts docs/test-scripts/api.test.ts
+
+# Browser tests (about 40 seconds; uses the installed Google Chrome)
+npm run build
+npm install --no-save @playwright/test
+npx playwright test -c docs/test-scripts/playwright.config.ts
 ```
 
 ## Changing things later
@@ -122,5 +151,5 @@ In production the server redirects plain HTTP to HTTPS, sends HSTS and other
 security headers, and only sends the session cookie over HTTPS. To serve HTTPS
 directly from this server instead, set `HTTPS_CERT_FILE` and `HTTPS_KEY_FILE`.
 
-Vercel's static hosting (`vercel.json`) only serves the website, not the API and
-database, so it isn't enough on its own any more.
+Static-only hosting (Vercel, Netlify, GitHub Pages) can't run the app: it would
+serve the website but not the API and database.
